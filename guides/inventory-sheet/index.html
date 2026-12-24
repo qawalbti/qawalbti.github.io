@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول مخزون جاهز اكسل | الأعمدة والحد الأدنى للطلب</title>
+<meta name="description" content="إزاي تعمل جدول مخزون لمشروع صغير: الأعمدة الأساسية، طريقة حساب حد إعادة الطلب، جرد أسبوعي في 10 دقايق، وحساب قيمة الهدر. مع مثال بالأرقام.">
+<link rel="canonical" href="https://qawalbti.github.io/guides/inventory-sheet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="كتالوج قوالبتي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="جدول مخزون جاهز اكسل | الأعمدة والحد الأدنى للطلب">
+<meta property="og:description" content="إزاي تعمل جدول مخزون لمشروع صغير: الأعمدة الأساسية، طريقة حساب حد إعادة الطلب، جرد أسبوعي في 10 دقايق، وحساب قيمة الهدر. مع مثال بالأرقام.">
+<meta property="og:url" content="https://qawalbti.github.io/guides/inventory-sheet/">
+<meta property="og:image" content="https://qawalbti.github.io/images/og/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192">
+<link rel="icon" href="/assets/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/plex-ar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-ar-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "جدول مخزون جاهز اكسل: الأعمدة اللي بتحمي من النفاد", "description": "إزاي تعمل جدول مخزون لمشروع صغير: الأعمدة الأساسية، طريقة حساب حد إعادة الطلب، جرد أسبوعي في 10 دقايق، وحساب قيمة الهدر. مع مثال بالأرقام.", "inLanguage": "ar", "mainEntityOfPage": "https://qawalbti.github.io/guides/inventory-sheet/", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "قوالبتي"}, "publisher": {"@type": "Organization", "name": "قوالبتي"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "محتاج برنامج لإدارة المخزون؟", "acceptedAnswer": {"@type": "Answer", "text": "مش شرط. مشروع صغير بـ20 صنف بيتدبر بإكسل أو جوجل شيت، وأسرع في الاستخدام من برنامج محتاج تدريب. البرنامج يبدأ يفيد لما يبقى عندك فروع أو أكتر من شخص بيدخل بيانات في نفس الوقت."}}, {"@type": "Question", "name": "كل قد إيه أعمل جرد؟", "acceptedAnswer": {"@type": "Answer", "text": "جرد كامل مرة في الأسبوع، وسجل حركة يومي للأصناف الغالية أو سريعة التلف. الأصناف الرخيصة اللي بتتستهلك ببطء مش محتاجة أكتر من الجرد الأسبوعي."}}, {"@type": "Question", "name": "إزاي أحسب قيمة المخزون؟", "acceptedAnswer": {"@type": "Answer", "text": "الرصيد × سعر الوحدة، لكل صنف، وبعدين تجمع. استخدم آخر سعر اشتريت بيه فعلًا، مش سعر السوق المتوقع."}}, {"@type": "Question", "name": "أعمل الجدول على إكسل ولا ورق؟", "acceptedAnswer": {"@type": "Answer", "text": "الورق أسرع في أول أسبوعين، والإكسل أحسن بعد كده لأنه بيحسب الحالة وقيمة المخزون لوحده وبيتشيّك في ثانية. لو هتستخدم إكسل، خليه على الموبايل عشان تسجّل وانت واقف في المخزن."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الكتالوج", "item": "https://qawalbti.github.io/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://qawalbti.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "جدول مخزون جاهز اكسل: الأعمدة اللي بتحمي من النفاد", "item": "https://qawalbti.github.io/guides/inventory-sheet/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="head"><div class="wrap">
+  <a class="brand" href="/">
+    <img src="/assets/icon-192.png" width="38" height="38" alt="">
+    <span><b>قوالبتي</b><small>كتالوج المنتجات</small></span>
+  </a>
+  <a class="store" href="/free/" style="margin-inline-end:10px;background:#0d2c48;color:#fff;border-color:#0d2c48">الملفات المجانية</a>
+  <a class="store" href="https://qawalbti.basata.shop" target="_blank" rel="noopener">المتجر
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+  </a>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumb" aria-label="مسار التصفح">
+  <a href="/">الكتالوج</a><span>/</span><a href="/guides/">المقالات</a><span>/</span><span style="opacity:1;color:#3d4d59">جدول مخزون جاهز اكسل: الأعمدة اللي بتحمي من النفاد</span>
+</nav>
+<article class="art">
+<h1>جدول مخزون جاهز اكسل: الأعمدة اللي بتحمي من النفاد</h1>
+<p class="lead">المشكلة مش إنك مش عارف عندك إيه. المشكلة إنك بتعرف بعد ما الصنف يخلص. جدول مخزون بسيط بيحوّل المعرفة دي من ذاكرتك لورقة بتقراها في دقيقة.</p>
+<figure class="shot"><img src="/images/guides/inv-sheet.png" alt="صورة من جوه الشيت: ورقة «الأصناف والمخزون» — نفس الأعمدة اللي في المقال." width="1200" height="700" loading="lazy" decoding="async"><figcaption>صورة من جوه الشيت: ورقة «الأصناف والمخزون» — نفس الأعمدة اللي في المقال.</figcaption></figure>
+
+<h2>ليه المخزون بيفشل في المشاريع الصغيرة</h2>
+<ul>
+<li><b>الأرصدة في الدماغ:</b> «فيه دقيق تحت» بتتحول لـ«مفيش دقيق» في عز الطلب.</li>
+<li><b>مفيش حد أدنى:</b> بتشتري لما تفتكر، مش لما الرقم يقول.</li>
+<li><b>مفيش تسجيل هدر:</b> الحاجة اللي بتتكسر أو تبوظ بتنسى، فبتظهر في نهاية الشهر كأنها فلوس ضاعت.</li>
+</ul>
+<p>الجدول مش محتاج برنامج ولا اشتراك. محتاج 6 أعمدة و10 دقايق في الأسبوع.</p>
+
+<h2>الأعمدة الستة الأساسية</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>العمود</th><th>بيسجّل إيه</th><th>ليه مهم</th></tr></thead>
+<tbody>
+<tr><td>الصنف</td><td>اسم المادة الخام أو المنتج</td><td>اسم واحد ثابت، مش «دقيق» مرة و«طحين» مرة</td></tr>
+<tr><td>الرصيد الحالي</td><td>الكمية الموجودة فعلًا</td><td>الرقم اللي بتقرره وقت الشراء</td></tr>
+<tr><td>الوحدة</td><td>كجم / لتر / قطعة / عبوة</td><td>من غيرها الأرقام مش قابلة للمقارنة</td></tr>
+<tr><td>الحد الأدنى</td><td>الرصيد اللي تحته تطلب</td><td>بيمنع النفاد بدل ما تلحقه</td></tr>
+<tr><td>سعر الوحدة</td><td>آخر سعر اشتريت بيه</td><td>بيحوّل الكمية لفلوس، فتعرف قيمة مخزونك</td></tr>
+<tr><td>الحالة</td><td>متوفر / تحت الحد</td><td>تقدر تعمله معادلة تتحدث لوحدها</td></tr>
+</tbody></table></div>
+<div class="tip"><b>سطر إضافي يفيد أكتر من غيره</b>عمود «تاريخ آخر حركة» بيوريك الأصناف اللي واقفة بقالها شهر. الصنف الراكد ده فلوس متجمدة، ولو سريع التلف فهو خسارة جاية.</div>
+
+<h2>إزاي تحدد الحد الأدنى (حد إعادة الطلب)</h2>
+<p>مش رقم عشوائي. احسبه كده:</p>
+<div class="tip"><b>المعادلة</b>(متوسط الاستهلاك اليومي × مدة التوريد بالأيام) + مخزون أمان = الحد الأدنى</div>
+<p><b>مثال:</b> بتستهلك 2 كجم دقيق في اليوم، والمورد بياخد 3 أيام لحد ما يوصلك، وعايز احتياطي 3 كجم للأيام اللي ممكن يتأخر فيها = (2 × 3) + 3 = <b>9 كجم</b>. أول ما الرصيد يوصل 9، تطلب، ومش تستنى يخلص.</p>
+
+<h2>مثال جدول مصغّر</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>الصنف</th><th>الرصيد</th><th>الوحدة</th><th>الحد الأدنى</th><th>سعر الوحدة</th><th>قيمة الرصيد</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>دقيق</td><td>14</td><td>كجم</td><td>9</td><td>22</td><td>308</td><td>متوفر</td></tr>
+<tr><td>زيت</td><td>4</td><td>لتر</td><td>6</td><td>90</td><td>360</td><td>تحت الحد — اطلب</td></tr>
+<tr><td>فراخ</td><td>8</td><td>كجم</td><td>10</td><td>210</td><td>1,680</td><td>تحت الحد — اطلب</td></tr>
+<tr><td>جبنة موتزاريلا</td><td>3</td><td>كجم</td><td>2</td><td>190</td><td>570</td><td>متوفر</td></tr>
+<tr><td>علب تغليف</td><td>60</td><td>قطعة</td><td>100</td><td>4</td><td>240</td><td>تحت الحد — اطلب</td></tr>
+<tr class="total"><td colspan="5">قيمة المخزون الحالي</td><td>3,158</td><td>3 أصناف تحت الحد</td></tr>
+</tbody></table></div>
+<p>في نظرة واحدة عرفت إن عندك 3,158 جنيه بضاعة، و3 أصناف لازم تطلبها النهاردة. ده الفرق بين جدول ودفتر.</p>
+
+<h2>الجرد الأسبوعي في 10 دقايق</h2>
+<ol>
+<li><b>اختار يوم ووقت ثابت</b> (مثلًا كل خميس بعد ما تخلص طلبات اليوم). الثبات أهم من الدقة الزيادة.</li>
+<li><b>امشي على الأصناف بترتيب المخزن</b> نفسه، مش بترتيب الورقة. أسرع بكتير.</li>
+<li><b>عدّ اللي قدامك واكتبه</b>، ومتعدّلش الرقم على مزاجك. لو الرقم غلط، اعرف السبب بعدين.</li>
+<li><b>سجّل الفرق</b> بين رصيد الورقة والرصيد الحقيقي. الفرق ده هو الهدر أو الخطأ، وهو أهم رقم في الجرد.</li>
+<li><b>اطلب الأصناف اللي تحت الحد</b> في نفس اليوم، مش بكرة.</li>
+</ol>
+
+<h2>الهدر: الرقم اللي محدش بيسجله</h2>
+<p>لو خسرت 10 كجم دقيق الشهر بسعر 22 جنيه، ده 220 جنيه. مش كبير لوحده، بس مع الزيت والفراخ والجبنة ممكن يوصل 800–1,000 جنيه في الشهر، وده ربح أسبوع شغل. لما تكتب الهدر في عمود، بتبطّل تشتري زيادة وتكتشف إن في صنف معين بيتلف كل مرة (يعني بتشتري أكتر من طاقتك عليه).</p>
+<div class="warn"><b>خد بالك</b>لو الأرصدة بتطلع سالبة في الورقة، يعني إدخال ناقص أو بيع مش مسجّل. متغطيهاش بجرد جديد، دور على الحركة اللي اتنسيت.</div>
+
+<h2>أخطاء شائعة</h2>
+<ul>
+<li>جدول بأصناف كتير جدًا في الأول. ابدأ بـ 15–20 صنف اللي بيمثلوا 80% من فلوسك.</li>
+<li>وحدات مختلفة لنفس الصنف (كجم مرة وجرام مرة). وحدة واحدة لكل صنف.</li>
+<li>تحديث الجدول مرة في الشهر. الجرد الأسبوعي هو اللي بيشتري.</li>
+<li>حساب المخزون بسعر الشراء القديم. حدّث سعر الوحدة لما تشتري بسعر جديد.</li>
+</ul>
+<div class="cta-box">
+  <h2>لو عايز الشيت جاهز بدل ما تبنيه</h2>
+  <p>شيت مخزون الأكل: الأصناف، الوحدة، الفئة، الرصيد، سعر الوحدة، وحد إعادة الطلب — بالمعادلات وحساب قيمة اللي عندك، جاهز تكتب فيه من أول يوم.</p>
+  <a class="btn-amber" href="https://qawalbti.basata.shop/p/ahthj" target="_blank" rel="noopener">شوف شيت المخزون</a>
+  <small>ملف إكسل عربي — 149 ج.م</small>
+</div>
+<div class="rel">
+  <h2 class="sec-h">منتجات بتكمّل الموضوع ده</h2>
+  <div class="grid">
+<article class="card">
+  <div class="thumb"><img src="/images/ahthj-400.webp" srcset="/images/ahthj-400.webp 400w, /images/ahthj-800.webp 800w" sizes="(min-width:960px) 25vw, 50vw"
+      alt="غلاف شيت مخزون الأكل — المشاريع الغذائية الصغيرة" width="400" height="400" loading="lazy" decoding="async"></div>
+  <div class="card-b"><h3><a href="/p/ahthj/">شيت مخزون الأكل — المشاريع الغذائية الصغيرة</a></h3>
+    <div class="price">149 ج.م</div><span class="go">شوف المنتج</span></div>
+</article>
+<article class="card">
+  <div class="thumb"><img src="/images/qoxib-400.webp" srcset="/images/qoxib-400.webp 400w, /images/qoxib-800.webp 800w" sizes="(min-width:960px) 25vw, 50vw"
+      alt="غلاف نظام إدارة مشروع الأكل البيتي" width="400" height="400" loading="lazy" decoding="async"></div>
+  <div class="card-b"><h3><a href="/p/qoxib/">نظام إدارة مشروع الأكل البيتي</a></h3>
+    <div class="price">199 ج.م</div><span class="go">شوف المنتج</span></div>
+</article>
+<article class="card">
+  <div class="thumb"><img src="/images/geuwn-400.webp" srcset="/images/geuwn-400.webp 400w, /images/geuwn-800.webp 800w" sizes="(min-width:960px) 25vw, 50vw"
+      alt="غلاف باقة مشروع الأكل المنزلي — الإدارة والمخزون والوصفات" width="400" height="400" loading="lazy" decoding="async"></div>
+  <div class="card-b"><h3><a href="/p/geuwn/">باقة مشروع الأكل المنزلي — الإدارة والمخزون والوصفات</a></h3>
+    <div class="price">399 ج.م</div><span class="go">شوف المنتج</span></div>
+</article>
+  </div>
+</div><div class="faq">
+  <h2 class="sec-h">أسئلة شائعة</h2>
+  <details><summary>محتاج برنامج لإدارة المخزون؟</summary><p>مش شرط. مشروع صغير بـ20 صنف بيتدبر بإكسل أو جوجل شيت، وأسرع في الاستخدام من برنامج محتاج تدريب. البرنامج يبدأ يفيد لما يبقى عندك فروع أو أكتر من شخص بيدخل بيانات في نفس الوقت.</p></details>
+  <details><summary>كل قد إيه أعمل جرد؟</summary><p>جرد كامل مرة في الأسبوع، وسجل حركة يومي للأصناف الغالية أو سريعة التلف. الأصناف الرخيصة اللي بتتستهلك ببطء مش محتاجة أكتر من الجرد الأسبوعي.</p></details>
+  <details><summary>إزاي أحسب قيمة المخزون؟</summary><p>الرصيد × سعر الوحدة، لكل صنف، وبعدين تجمع. استخدم آخر سعر اشتريت بيه فعلًا، مش سعر السوق المتوقع.</p></details>
+  <details><summary>أعمل الجدول على إكسل ولا ورق؟</summary><p>الورق أسرع في أول أسبوعين، والإكسل أحسن بعد كده لأنه بيحسب الحالة وقيمة المخزون لوحده وبيتشيّك في ثانية. لو هتستخدم إكسل، خليه على الموبايل عشان تسجّل وانت واقف في المخزن.</p></details>
+</div>
+</article>
+</div></main>
+<footer class="foot"><div class="wrap">
+  <div><b style="color:#fff">قوالبتي</b> — قوالب نوشن وشيتات إكسل وملفات PDF عربية جاهزة.</div>
+  <nav>
+    <a href="/guides/">المقالات</a>
+    <a href="/free/">الملفات المجانية</a>
+    <a href="/free/dish-cost/">الملف المجاني</a>
+    <a href="https://qawalbti.basata.shop" target="_blank" rel="noopener">المتجر</a>
+    <a href="https://qawalbti.basata.shop/s/qawalbti/about" target="_blank" rel="noopener">من نحن</a>
+    <a href="https://qawalbti.basata.shop/s/qawalbti/policies" target="_blank" rel="noopener">السياسات والشروط</a>
+  </nav>
+  <p class="fine">ده كتالوج لعرض منتجات متجر قوالبتي. الشراء والدفع وتحميل الملفات بيتم على متجر بساطة (qawalbti.basata.shop). الأسعار بالجنيه المصري، والسعر النهائي هو اللي يظهر في صفحة المنتج على المتجر.</p>
+</div></footer>
+</body>
+</html>

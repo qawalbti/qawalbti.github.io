@@ -1,0 +1,111 @@
+/* ===== Qawalbti guides + free-file pages ===== */
+/* loaded after style.css; only adds article typography, forms and callouts */
+
+/* --- free-file band on the homepage --- */
+.freeband{margin:18px 0 6px}
+.freeband-in{display:grid;gap:16px;background:#fff7e6;border:1px solid #f3dfb6;border-radius:20px;padding:18px}
+@media(min-width:820px){.freeband-in{grid-template-columns:1fr auto;align-items:center;padding:20px 24px}}
+.freeband .fb-txt b{display:block;font-size:13px;font-weight:700;color:#8a5a06;letter-spacing:.2px;margin-bottom:4px}
+.freeband h2{margin:0 0 4px;font-size:clamp(18px,4vw,22px);line-height:1.45}
+.freeband p{margin:0;font-size:14px;color:#5d5142;line-height:1.8}
+.btn-amber{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:#22150a;
+  font-weight:700;font-size:15px;border-radius:13px;padding:14px 22px;white-space:nowrap;box-shadow:0 10px 22px -14px rgba(180,83,9,.9)}
+.btn-amber:hover{background:#fbb03b}
+
+/* --- guides index / article --- */
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);padding:16px 0 4px}
+.crumb a:hover{color:var(--navy);text-decoration:underline}
+.crumb span{opacity:.5}
+.art{max-width:760px;margin-inline:auto;padding-bottom:20px}
+.art h1{margin:6px 0 14px;font-size:clamp(23px,5vw,34px);line-height:1.35;font-weight:700;letter-spacing:-.2px}
+.art .lead{margin:0 0 20px;font-size:17px;line-height:1.95;color:#33424e}
+.art h2{margin:34px 0 12px;font-size:clamp(19px,3.6vw,23px);line-height:1.45;font-weight:700}
+.art h3{margin:24px 0 8px;font-size:17.5px;font-weight:700}
+.art p{margin:0 0 14px;font-size:16px;line-height:1.95;color:#23333f}
+.art ul,.art ol{margin:0 0 16px;padding-inline-start:22px}
+.art li{margin-bottom:8px;font-size:16px;line-height:1.9;color:#23333f}
+.art li b{font-weight:700}
+.art a{color:#164066;text-decoration:underline;text-underline-offset:3px}
+.art a:hover{color:#0d2c48}
+.art strong{font-weight:700}
+.art .kbd{background:#eef2f6;border:1px solid #dbe3ea;border-radius:6px;padding:1px 7px;font-size:14px;font-weight:600}
+.art .tbl-wrap{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.art table{width:100%;border-collapse:collapse;min-width:520px}
+.art th,.art td{border-bottom:1px solid var(--line);padding:10px 12px;font-size:14.5px;text-align:right;vertical-align:top}
+.art thead th{background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;border-bottom:0;white-space:nowrap}
+.art tbody tr:last-child td{border-bottom:0}
+.art tbody tr:nth-child(even){background:#faf8f4}
+.art .total td{background:#fff7e6;font-weight:700;color:#7a4a05}
+.art .tip,.art .warn,.art .note{margin:0 0 18px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.9}
+.art .tip{background:#eef7f0;border:1px solid #cfe8d6}
+.art .warn{background:#fdf0ec;border:1px solid #f6d3c9}
+.art .note{background:#f5f1ea;border:1px solid #e8e0d2;color:#4a5a66}
+.art .tip b,.art .warn b{display:block;margin-bottom:4px}
+
+/* --- CTA to the free file --- */
+.cta-box{margin:30px 0;border-radius:20px;padding:22px;color:#fff;
+  background:linear-gradient(135deg,#0d2c48 0%,#164066 62%,#1d4d78 100%)}
+.cta-box h2{margin:0 0 8px;color:#fff;font-size:clamp(18px,3.8vw,22px)}
+.cta-box p{margin:0 0 16px;color:#d7e2ec;font-size:15px;line-height:1.85}
+.cta-box .btn-amber{width:100%;max-width:360px}
+.cta-box small{display:block;margin-top:10px;color:#9fb4c6;font-size:12.5px}
+
+/* --- related products --- */
+.rel{margin:34px 0 10px}
+.rel h2{margin:0 0 14px}
+.rel-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.rel-card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.rel-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee7dc}
+.rel-card span{display:block;padding:10px 11px}
+.rel-card b{display:block;font-size:13px;font-weight:600;line-height:1.55;margin-bottom:6px}
+.rel-card i{font-style:normal;font-size:13px;font-weight:700;color:var(--amber-d)}
+.rel-card i.free{color:#1a7f4b}
+
+/* --- FAQ --- */
+.faq{margin:32px 0 10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:13px 0;font-size:15.5px;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;font-weight:700;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 14px;font-size:15px;line-height:1.9;color:#33424e}
+
+/* --- form (WhatsApp gate) --- */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:22px 0 8px}
+.form-card h2{margin:0 0 6px;font-size:20px}
+.form-card > p{margin:0 0 16px;font-size:14px;color:var(--muted);line-height:1.8}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted);font-size:12.5px}
+.field input[type=text],.field input[type=tel],.field input[type=email]{
+  width:100%;padding:14px 15px;border:1px solid #d9d2c6;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,64,102,.12)}
+.field.err input{border-color:#c0392b;background:#fdf3f1}
+.field .msg{display:none;color:#c0392b;font-size:12.5px;margin-top:5px}
+.field.err .msg{display:block}
+.form-card .submit{width:100%;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:16px;border-radius:13px;padding:15px;cursor:pointer}
+.form-card .submit:hover{background:var(--navy-2)}
+.form-card .privacy{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.8}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+
+/* --- download / thanks --- */
+.dl-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin:20px 0}
+.dl-card h2{margin:0 0 8px;font-size:20px}
+.dl-card p{margin:0 0 14px;font-size:15px;color:#33424e;line-height:1.85}
+.offer{border:2px dashed #e0b46a;background:#fffdf7;border-radius:18px;padding:20px;margin:22px 0}
+.offer .code{display:inline-block;background:var(--navy);color:#fff;font-weight:700;letter-spacing:1px;border-radius:10px;padding:8px 16px;font-size:17px;direction:ltr}
+.offer ul{margin:10px 0 16px}
+.offer .price-old{color:var(--muted);text-decoration:line-through;font-size:14px;margin-inline-end:6px}
+
+/* --- text-only guide cards --- */
+.guide-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:18px 0 8px}
+.guide-card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s}
+.guide-card:hover{transform:translateY(-2px);border-color:#d9d2c6}
+.guide-card b{display:block;font-size:15px;font-weight:700;line-height:1.6;margin-bottom:6px}
+.guide-card span{display:block;font-size:13px;color:var(--muted);line-height:1.75}
+.guide-card i{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--amber-d)}
+
+/* --- in-file screenshots --- */
+.art .shot{margin:0 0 22px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.art .shot img{width:100%;height:auto;display:block}
+.art .shot figcaption{font-size:12.5px;color:var(--muted);padding:9px 13px;border-top:1px solid var(--line);background:#faf8f4;line-height:1.7}
