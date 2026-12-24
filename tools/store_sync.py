@@ -314,9 +314,9 @@ def homepage_sync(new_items):
 
 def main():
     store = store_products()
-    if not store:
-        print('store list empty — aborting')
-        return 0
+    if len(store) < 30:
+        print('ERROR: store list looks broken (%d products parsed) — failing loudly' % len(store))
+        return 1
     prices = {p['slug']: p['price'] for p in store if p['price']}
     old = {}
     if os.path.exists(DATA):
@@ -364,7 +364,14 @@ def main():
         write(DATA, json.dumps(merged, ensure_ascii=False, indent=1))
 
     changed = bool(new_items or fixed or added or sm_changed or data_changed)
-    print('store products:', len(store), '| changes:', changed)
+    summary = ('store products: %d | new pages: %d | prices rewritten: %d | '
+               'cards added: %d | sitemap: %s | data: %s'
+               % (len(store), len(new_items), fixed, len(added or []), sm_changed, data_changed))
+    print(summary)
+    step_summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if step_summary:
+        with open(step_summary, 'a', encoding='utf-8') as f:
+            f.write('## store-sync\n\n' + summary + '\n')
     return 0
 
 
