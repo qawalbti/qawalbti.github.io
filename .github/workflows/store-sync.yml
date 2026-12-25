@@ -2,7 +2,13 @@ name: store-sync
 on:
   schedule:
     - cron: '0 4 * * *'   # 06:00 Cairo time (UTC+2), every day
+    - cron: '0 16 * * *'  # 18:00 Cairo time, second daily pass
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'tools/**'
+      - '.github/**'
 permissions:
   contents: write
 jobs:
