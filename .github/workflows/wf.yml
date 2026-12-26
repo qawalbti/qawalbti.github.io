@@ -1,0 +1,44 @@
+name: store-sync
+on:
+  schedule:
+    - cron: '0 */2 * * *'  # every 2 hours (UTC), so a store price change reaches the site within ~2h
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'tools/**'
+      - '.github/**'
+permissions:
+  contents: write
+concurrency:
+  group: store-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: sync catalogue with the live store
+        run: python tools/store_sync.py .
+      - name: commit changes if any
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "qawalbti-sync"
+            git config user.email "qawalbti@users.noreply.github.com"
+            git add -A
+            git commit -m "store sync: prices and catalogue from the live store"
+            # another run (or a human commit) may have landed meanwhile: rebase, then push, retry
+            pushed=0
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main || true
+              if git push; then pushed=1; echo pushed; break; fi
+              echo "push attempt $i failed, retrying"; sleep 5
+            done
+            if [ "$pushed" != "1" ]; then echo "push failed after 3 attempts"; exit 1; fi
+          else
+            echo "nothing changed"
+          fi
