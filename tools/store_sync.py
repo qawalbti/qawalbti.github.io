@@ -17,13 +17,15 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 STORE = 'https://qawalbti.basata.shop'
 SITE = 'https://qawalbti.github.io'
 DATA = os.path.join(ROOT, 'tools', 'products.json')
-UA = {'User-Agent': 'Mozilla/5.0 (compatible; qawalbti-catalog-sync/1.0)'}
+UA = {'User-Agent': 'Mozilla/5.0 (compatible; qawalbti-catalog-sync/1.0)',
+      'Cache-Control': 'no-cache', 'Pragma': 'no-cache'}
 
 
 def fetch(url, timeout=60):
@@ -43,7 +45,8 @@ def write(p, s):
 
 # ---------------------------------------------------------------- store list
 def store_products():
-    page = fetch(STORE + '/').decode('utf-8', 'replace')
+    # cache-buster: the store CDN can serve a stale list right after a price change
+    page = fetch(STORE + '/?v=%d' % int(time.time())).decode('utf-8', 'replace')
     arts = re.findall(r'<article[^>]*>.*?</article>', page, re.S)
     out = []
     for a in arts:
