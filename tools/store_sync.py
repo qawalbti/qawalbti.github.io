@@ -162,10 +162,10 @@ def card_html(slug, name, price, cat, prefix=''):
             '    <img src="%simages/%s-400.webp" srcset="%simages/%s-400.webp 400w, %simages/%s-800.webp 800w"\n'
             '      sizes="(min-width:960px) 25vw, 100vw" alt="غلاف %s"\n'
             '      width="400" height="400" loading="lazy" decoding="async">\n  </div>\n'
-            '  <div class="card-b">\n    <h3><a href="%sp/%s/index.html">%s</a></h3>\n'
+            '  <div class="card-b">\n    <h3><a href="/p/%s/">%s</a></h3>\n'
             '    <div class="price">%s</div>\n    <span class="go">شوف المنتج</span>\n  </div>\n</article>'
             % (cat, name, cat, prefix, slug, prefix, slug, prefix, slug, name,
-               prefix, slug, name, price_html))
+               slug, name, price_html))
 
 
 def make_images(url, slug):
