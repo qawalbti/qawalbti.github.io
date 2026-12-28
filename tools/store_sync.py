@@ -282,6 +282,25 @@ def guess_cat(name):
     return 'كتب'
 
 
+def rebuild_itemlist(s):
+    """Rebuild the homepage ItemList JSON-LD from the cards actually on the page."""
+    import json as _json
+    m = re.search(r'<script type="application/ld\+json">(\s*\{"@context": "https://schema\.org", "@type": "ItemList".*?)</script>', s, re.S)
+    if not m:
+        return s
+    entries = []
+    for c in re.findall(r'<article class="card"[^>]*>.*?</article>', s, re.S):
+        sm = re.search(r'href="/p/([a-z0-9\-]+)/"', c)
+        nm = re.search(r'<h3><a[^>]*>(.*?)</a></h3>', c, re.S)
+        if not sm or not nm:
+            continue
+        entries.append({"@type": "ListItem", "position": len(entries) + 1,
+                        "url": "%s/p/%s/" % (SITE, sm.group(1)),
+                        "name": html.unescape(re.sub(r'<[^>]+>', '', nm.group(1))).strip()})
+    d = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": entries}
+    return s[:m.start(1)] + _json.dumps(d, ensure_ascii=False) + s[m.end(1):]
+
+
 def homepage_sync(new_items):
     path = os.path.join(ROOT, 'index.html')
     s = read(path)
@@ -332,6 +351,7 @@ def homepage_sync(new_items):
         return re.sub(r'(<span class="n">)\d+(</span>)', r'\g<1>%d\g<2>' % n, m.group(0), count=1)
 
     s = re.sub(r'<button class="chip" data-cat="([^"]*)"[^>]*>.*?</button>', chip, s, flags=re.S)
+    s = rebuild_itemlist(s)
     write(path, s)
     return added
 
