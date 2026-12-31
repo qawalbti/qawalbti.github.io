@@ -1,0 +1,27 @@
+name: validate-site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  root-must-be-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: index.html at the repo root must be the catalog page
+        run: |
+          set -e
+          f=index.html
+          if [ ! -f "$f" ]; then echo "::error::index.html is missing at the repo root"; exit 1; fi
+          size=$(wc -c < "$f")
+          echo "index.html size: $size bytes"
+          if [ "$size" -lt 50000 ]; then
+            echo "::error::index.html is only $size bytes - it looks like a product page overwrote the catalog"
+            exit 1
+          fi
+          grep -q 'id="grid"' "$f" || { echo '::error::index.html has no #grid - not the catalog page'; exit 1; }
+          grep -q '"@type": "ItemList"' "$f" || { echo '::error::index.html has no ItemList schema'; exit 1; }
+          grep -q '<title>' "$f" || { echo '::error::index.html has no <title>'; exit 1; }
+          echo "OK: root index.html is the catalog page"
