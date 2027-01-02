@@ -1,3 +1,52 @@
+/* GA4 — property qawalbti.github.io, stream 16675714022 */
+(function(){
+  var ID='G-8H8E2JV357';
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  var s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', ID, {send_page_view:true});
+
+  function path(){ return location.pathname; }
+
+  var pm=location.pathname.match(/^\/p\/([^\/]+)\//);
+  if(pm){
+    var h1=document.querySelector('h1');
+    var nm=(h1?h1.textContent:document.title||'').replace(/\s+/g,' ').trim().slice(0,120);
+    gtag('event','view_product',{product_id:pm[1], product_name:nm, page_path:path()});
+  }
+
+  document.addEventListener('click',function(e){
+    var el=e.target;
+    while(el && el.tagName!=='A'){ el=el.parentElement; }
+    if(!el||!el.href) return;
+    var href=el.getAttribute('href')||'';
+    var abs=el.href;
+    if(/\/files\/[^\/]+\.(pdf|docx|xlsx|zip|pptx)(\?|$)/i.test(abs)||/\/files\/[^\/]+\.(pdf|docx|xlsx|zip|pptx)(\?|$)/i.test(href)){
+      gtag('event','download_file',{file_name:abs.split('/').pop().split('?')[0], link_url:abs, page_path:path()});
+    } else if(/basata\.shop|payhip\.com/i.test(abs)){
+      gtag('event','click_store',{link_url:abs, page_path:path()});
+    } else if(/^\/p\//.test(href)){
+      gtag('event','view_product',{product_id:(href.split('/')[2]||''), source:'card_click', page_path:path()});
+    }
+  },true);
+
+  var engaged=false, t0=Date.now(), fired=false;
+  ['scroll','mousemove','keydown','touchstart','click'].forEach(function(ev){
+    window.addEventListener(ev,function(){ engaged=true; },{once:true,passive:true});
+  });
+  setTimeout(function(){
+    if(fired) return;
+    if(document.visibilityState!=='visible') return;
+    if(!engaged) return;
+    fired=true;
+    gtag('event','human_session',{engagement_seconds:Math.round((Date.now()-t0)/1000), page_path:path()});
+  },15000);
+})();
+
 (function(){
   var grid=document.getElementById('grid');
   if(!grid) return;
